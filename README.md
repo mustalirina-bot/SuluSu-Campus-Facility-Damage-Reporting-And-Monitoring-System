@@ -1,0 +1,2 @@
+# SuluSu-Campus-Facility-Damage-Reporting-And-Monitoring-System
+  Like  Dislike Smart Campus: A Web-Based Issue Reporting and Maintenance Management System The Smart Campus system is a web-based platform designed to centralize the reporting, assignment, monitoring, and resolution of campus maintenance issues. It provides role-based access for students, faculty members, administrators, and maintenance personnel
