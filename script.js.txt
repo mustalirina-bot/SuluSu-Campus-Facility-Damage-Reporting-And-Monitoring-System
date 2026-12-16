@@ -1,0 +1,954 @@
+
+    body {
+      background: var(--bg-light);
+      min-height: 100vh;
+      color: var(--text-dark);
+    }
+
+    /* ---------- LOGIN PAGE ---------- */
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b1e3a 0%, #1e3c72 100%);
+      padding: 1.5rem;
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 440px;
+      padding: 2.5rem 2rem;
+      transition: transform 0.2s ease;
+    }
+
+    .login-card h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .login-card h1 i {
+      color: var(--accent);
+    }
+
+    .login-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    .role-tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      background: var(--bg-light);
+      padding: 0.35rem;
+      border-radius: 50px;
+    }
+
+    .role-tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.7rem 0.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      background: transparent;
+    }
+
+    .role-tab.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(30, 60, 114, 0.3);
+    }
+
+    .role-tab i {
+      margin-right: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 2.8rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: white;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.1);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 0.75rem;
+    }
+
+    .btn-login:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(30, 60, 114, 0.25);
+    }
+
+    .demo-credentials {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .demo-credentials span {
+      background: var(--bg-light);
+      padding: 0.4rem 0.8rem;
+      border-radius: 30px;
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    /* ---------- MAIN APP (hidden initially) ---------- */
+    .app-container {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--card-bg);
+      box-shadow: var(--shadow-sm);
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-area i {
+      font-size: 2rem;
+      color: var(--primary);
+      background: #eef3fc;
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .logo-area h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-area h2 span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-light);
+      padding: 0.4rem 0.8rem 0.4rem 1.2rem;
+      border-radius: 50px;
+    }
+
+    .user-info .badge {
+      background: var(--primary);
+      color: white;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .user-info .name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 1.5px solid var(--border-light);
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-logout:hover {
+      background: #fee9e9;
+      border-color: #e57373;
+      color: var(--danger);
+    }
+
+    /* Main layout */
+    .main-content {
+      padding: 2rem 2rem 3rem;
+      max-width: 1500px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Stats cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 6px solid var(--info);
+    }
+
+    .stat-card.reported { border-left-color: var(--warning); }
+    .stat-card.ongoing { border-left-color: var(--info); }
+    .stat-card.completed { border-left-color: var(--success); }
+    .stat-card.critical { border-left-color: var(--danger); }
+
+    .stat-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-info .number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .stat-icon {
+      font-size: 2.2rem;
+      opacity: 0.7;
+    }
+
+    /* Section header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-header h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-header h3 i {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 10px rgba(30, 60, 114, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    /* Reports table / cards */
+    .reports-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .report-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: 0.2s;
+      border-left: 6px solid var(--info);
+      border-left-color: var(--warning);
+    }
+
+    .report-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: scale(1.003);
+    }
+
+    .report-main {
+      flex: 2;
+      min-width: 220px;
+    }
+
+    .report-title {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+
+    .report-title h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .tag.high { background: #ffebee; color: var(--danger); }
+    .tag.medium { background: #fff8e1; color: #b26a00; }
+    .tag.low { background: #e8f5e9; color: var(--success); }
+    .tag.pending { background: #fff3e0; color: #e65100; }
+    .tag.inprogress { background: #e3f2fd; color: #0d47a1; }
+    .tag.resolved { background: #e8f5e9; color: #1b5e20; }
+
+    .report-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .report-meta i {
+      margin-right: 5px;
+      width: 16px;
+    }
+
+    .report-actions {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-icon {
+      background: var(--bg-light);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-icon:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      border: 1.5px solid var(--border-light);
+      background: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-sm.approve {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .btn-sm.approve:hover {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-sm.resolve {
+      border-color: var(--info);
+      color: var(--info);
+    }
+
+    .btn-sm.resolve:hover {
+      background: var(--info);
+      color: white;
+    }
+
+    /* Departments panel */
+    .dept-panel {
+      margin-top: 2.5rem;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dept-panel h3 {
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .dept-item {
+      background: var(--bg-light);
+      padding: 1rem;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      border: 1px solid var(--border-light);
+      transition: 0.2s;
+    }
+
+    .dept-item:hover {
+      border-color: var(--primary-light);
+      background: white;
+    }
+
+    .dept-item .dept-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .dept-item .dept-count {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .dept-item .dept-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* modal simulation */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--text-dark);
+      color: white;
+      padding: 1rem 1.8rem;
+      border-radius: 50px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .app-header { padding: 1rem; }
+      .main-content { padding: 1.2rem; }
+      .report-card { flex-direction: column; align-items: flex-start; }
+      .report-actions { width: 100%; justify-content: flex-end; }
+      .login-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN PAGE ================= -->
+  <div class="login-container" id="loginPage">
+    <div class="login-card">
+      <h1><i class="fas fa-building"></i> SuluSu</h1>
+      <div class="login-sub">Campus Facility Damage Reporting & Repair Monitoring</div>
+
+      <div class="role-tabs">
+        <button class="role-tab active" id="userTab" data-role="user">
+          <i class="fas fa-user-graduate"></i> Staff / User
+        </button>
+        <button class="role-tab" id="adminTab" data-role="admin">
+          <i class="fas fa-user-shield"></i> Admin
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label>Username</label>
+        <div class="input-icon">
+          <i class="fas fa-user"></i>
+          <input type="text" class="form-control" id="username" placeholder="Enter username" value="staff01">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-icon">
+          <i class="fas fa-lock"></i>
+          <input type="password" class="form-control" id="password" placeholder="Enter password" value="1234">
+        </div>
+      </div>
+
+      <button class="btn-login" id="loginBtn">
+        <i class="fas fa-arrow-right-to-bracket"></i> Log In
+      </button>
+
+      <div class="demo-credentials">
+        <div><i class="fas fa-circle-info"></i> Demo accounts:</div>
+        <span><i class="fas fa-user-graduate"></i> staff01 / 1234</span>
+        <span><i class="fas fa-user-shield"></i> admin01 / 1234</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP ================= -->
+  <div class="app-container" id="appPage">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <i class="fas fa-building"></i>
+        <h2>SuluSu <span>Facility</span></h2>
+      </div>
+      <div class="user-info">
+        <span class="badge" id="userRoleBadge">STAFF</span>
+        <span class="name" id="userNameDisplay">staff01</span>
+        <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <div class="main-content">
+      <!-- Stats -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card reported">
+          <div class="stat-info">
+            <h4>Reported</h4>
+            <div class="number" id="statReported">0</div>
+          </div>
+          <div class="stat-icon"><i class="fas fa-clipboard-list"></i></div>
+        </div>
+        <div class="stat-card ongoing">
+          <div class="stat-info">
+            <h4>In Progress</h4>
+            <div class="number" id="statOngoing">0</div>
+          </div>
+          <div class="stat-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+        </div>
+        <div class="stat-card completed">
+          <div class="stat-info">
+            <h4>Resolved</h4>
+            <div class="number" id="statResolved">0</div>
+          </div>
+          <div class="stat-icon"><i class="fas fa-circle-check"></i></div>
+        </div>
+        <div class="stat-card critical">
+          <div class="stat-info">
+            <h4>Critical</h4>
+            <div class="number" id="statCritical">0</div>
+          </div>
+          <div class="stat-icon"><i class="fas fa-triangle-exclamation"></i></div>
+        </div>
+      </div>
+
+      <!-- Reports header -->
+      <div class="section-header">
+        <h3><i class="fas fa-file-lines"></i> Damage Reports</h3>
+        <button class="btn-primary" id="newReportBtn"><i class="fas fa-plus"></i> New Report</button>
+      </div>
+
+      <!-- Reports list -->
+      <div class="reports-grid" id="reportsGrid">
+        <!-- dynamically populated -->
+      </div>
+
+      <!-- Departments panel -->
+      <div class="dept-panel">
+        <h3><i class="fas fa- sitemap"></i> Departments Overview</h3>
+        <div class="dept-grid" id="deptGrid">
+          <!-- dynamic -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"><i class="fas fa-circle-check"></i> <span id="toastMsg">Action completed</span></div>
+
+  <script>
+    (function() {
+      // ---------- DATA ----------
+      let currentUser = null; // { username, role }
+
+      const departments = [
+        { id: 'cs', name: 'Computer Science' },
+        { id: 'eng', name: 'Engineering' },
+        { id: 'lib', name: 'Library' },
+        { id: 'admin', name: 'Admin Building' },
+        { id: 'sci', name: 'Science Lab' },
+        { id: 'hostel', name: 'Dormitory' }
+      ];
+
+      // Sample reports
+      let reports = [
+        { id: 1, title: 'Broken window in Lab 204', deptId: 'cs', severity: 'high', status: 'pending', reportedBy: 'staff01', date: '2025-03-28' },
+        { id: 2, title: 'AC not cooling in Library', deptId: 'lib', severity: 'medium', status: 'inprogress', reportedBy: 'staff02', date: '2025-03-27' },
+        { id: 3, title: 'Leaking ceiling in Dorm B', deptId: 'hostel', severity: 'high', status: 'pending', reportedBy: 'staff01', date: '2025-03-26' },
+        { id: 4, title: 'Projector faulty in Eng-101', deptId: 'eng', severity: 'low', status: 'resolved', reportedBy: 'staff03', date: '2025-03-25' },
+        { id: 5, title: 'Broken chair in Admin office', deptId: 'admin', severity: 'low', status: 'resolved', reportedBy: 'staff01', date: '2025-03-24' },
+        { id: 6, title: 'Water leak in Science Lab', deptId: 'sci', severity: 'high', status: 'inprogress', reportedBy: 'staff02', date: '2025-03-23' },
+        { id: 7, title: 'Flickering lights in hallway', deptId: 'eng', severity: 'medium', status: 'pending', reportedBy: 'staff04', date: '2025-03-22' },
+        { id: 8, title: 'Door lock broken in CS-110', deptId: 'cs', severity: 'medium', status: 'inprogress', reportedBy: 'staff01', date: '2025-03-21' },
+      ];
+
+      // ---------- DOM ELEMENTS ----------
+      const loginPage = document.getElementById('loginPage');
+      const appPage = document.getElementById('appPage');
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const userRoleBadge = document.getElementById('userRoleBadge');
+      const userNameDisplay = document.getElementById('userNameDisplay');
+      const reportsGrid = document.getElementById('reportsGrid');
+      const deptGrid = document.getElementById('deptGrid');
+      const statReported = document.getElementById('statReported');
+      const statOngoing = document.getElementById('statOngoing');
+      const statResolved = document.getElementById('statResolved');
+      const statCritical = document.getElementById('statCritical');
+      const newReportBtn = document.getElementById('newReportBtn');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      const userTab = document.getElementById('userTab');
+      const adminTab = document.getElementById('adminTab');
+
+      // ---------- TOAST HELPER ----------
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+
+      // ---------- ROLE TAB SWITCH ----------
+      let selectedRole = 'user';
+      userTab.addEventListener('click', () => {
+        userTab.classList.add('active');
+        adminTab.classList.remove('active');
+        selectedRole = 'user';
+        usernameInput.value = 'staff01';
+      });
+      adminTab.addEventListener('click', () => {
+        adminTab.classList.add('active');
+        userTab.classList.remove('active');
+        selectedRole = 'admin';
+        usernameInput.value = 'admin01';
+      });
+
+      // ---------- LOGIN ----------
+      loginBtn.addEventListener('click', () => {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!username || !password) {
+          showToast('Please enter username and password');
+          return;
+        }
+
+        let role = null;
+        if (username === 'staff01' && password === '1234') {
+          role = 'user';
+        } else if (username === 'admin01' && password === '1234') {
+          role = 'admin';
+        } else {
+          showToast('Invalid credentials. Use staff01 / 1234 or admin01 / 1234');
+          return;
+        }
+
+        currentUser = { username, role };
+        loginPage.style.display = 'none';
+        appPage.style.display = 'flex';
+
+        userRoleBadge.textContent = role === 'admin' ? 'ADMIN' : 'STAFF';
+        userNameDisplay.textContent = username;
+
+        renderDashboard();
+        showToast(`Welcome, ${username}`);
+      });
+
+      // ---------- LOGOUT ----------
+      logoutBtn.addEventListener('click', () => {
+        currentUser = null;
+        appPage.style.display = 'none';
+        loginPage.style.display = 'flex';
+        usernameInput.value = 'staff01';
+        passwordInput.value = '1234';
+        userTab.classList.add('active');
+        adminTab.classList.remove('active');
+        selectedRole = 'user';
+        showToast('Logged out');
+      });
+
+      // ---------- RENDER DASHBOARD ----------
+      function renderDashboard() {
+        if (!currentUser) return;
+
+        // --- stats ---
+        const totalReported = reports.length;
+        const ongoing = reports.filter(r => r.status === 'inprogress').length;
+        const resolved = reports.filter(r => r.status === 'resolved').length;
+        const critical = reports.filter(r => r.severity === 'high').length;
+
+        statReported.textContent = totalReported;
+        statOngoing.textContent = ongoing;
+        statResolved.textContent = resolved;
+        statCritical.textContent = critical;
+
+        // --- reports grid ---
+        reportsGrid.innerHTML = '';
+        const isAdmin = currentUser.role === 'admin';
+
+        reports.forEach(report => {
+          const dept = departments.find(d => d.id === report.deptId) || { name: 'Unknown' };
+          const severityClass = report.severity === 'high' ? 'high' : report.severity === 'medium' ? 'medium' : 'low';
+          const statusClass = report.status === 'pending' ? 'pending' : report.status === 'inprogress' ? 'inprogress' : 'resolved';
+          const statusLabel = report.status === 'pending' ? 'Pending' : report.status === 'inprogress' ? 'In Progress' : 'Resolved';
+
+          const card = document.createElement('div');
+          card.className = 'report-card';
+          // border left color based on status
+          card.style.borderLeftColor = report.status === 'pending' ? '#f9a825' : report.status === 'inprogress' ? '#1565c0' : '#2e7d32';
+
+          card.innerHTML = `
+            <div class="report-main">
+              <div class="report-title">
+                <h4>${report.title}</h4>
+                <span class="tag ${severityClass}">${report.severity.toUpperCase()}</span>
+                <span class="tag ${statusClass}">${statusLabel}</span>
+              </div>
+              <div class="report-meta">
+                <span><i class="fas fa-building"></i> ${dept.name}</span>
+                <span><i class="fas fa-user"></i> ${report.reportedBy}</span>
+                <span><i class="fas fa-calendar"></i> ${report.date}</span>
+              </div>
+            </div>
+            <div class="report-actions">
+              ${isAdmin ? `
+                <button class="btn-sm approve" data-id="${report.id}" data-action="approve" ${report.status !== 'pending' ? 'disabled style="opacity:0.4;cursor:not-allowed"' : ''}>
+                  <i class="fas fa-check"></i> Approve
+                </button>
+                <button class="btn-sm resolve" data-id="${report.id}" data-action="resolve" ${report.status === 'resolved' ? 'disabled style="opacity:0.4;cursor:not-allowed"' : ''}>
+                  <i class="fas fa-wrench"></i> Resolve
+                </button>
+              ` : `
+                <button class="btn-icon" data-id="${report.id}" data-action="view" title="View details"><i class="fas fa-eye"></i></button>
+                <button class="btn-icon" data-id="${report.id}" data-action="flag" title="Flag for review"><i class="fas fa-flag"></i></button>
+              `}
+            </div>
+          `;
+          reportsGrid.appendChild(card);
+        });
+
+        // attach event listeners to action buttons (admin)
+        if (isAdmin) {
+          document.querySelectorAll('.btn-sm.approve').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              const id = parseInt(btn.dataset.id);
+              const report = reports.find(r => r.id === id);
+              if (report && report.status === 'pending') {
+                report.status = 'inprogress';
+                renderDashboard();
+                showToast(`Report #${id} approved and moved to In Progress`);
+              }
+            });
+          });
+          document.querySelectorAll('.btn-sm.resolve').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              const id = parseInt(btn.dataset.id);
+              const report = reports.find(r => r.id === id);
+              if (report && report.status !== 'resolved') {
+                report.status = 'resolved';
+                renderDashboard();
+                showToast(`Report #${id} marked as Resolved`);
+              }
+            });
+          });
+        } else {
+          // staff view buttons (just toast)
+          document.querySelectorAll('.btn-icon[data-action="view"]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.id;
+              showToast(`Viewing details for report #${id}`);
+            });
+          });
+          document.querySelectorAll('.btn-icon[data-action="flag"]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              showToast('Report flagged for review');
+            });
+          });
+        }
+
+        // --- departments overview ---
+        deptGrid.innerHTML = '';
+        departments.forEach(dept => {
+          const count = reports.filter(r => r.deptId === dept.id).length;
+          const div = document.createElement('div');
+          div.className = 'dept-item';
+          div.innerHTML = `
+            <div class="dept-name">${dept.name}</div>
+            <div class="dept-count">${count}</div>
+            <div class="dept-sub">reported issues</div>
+          `;
+          deptGrid.appendChild(div);
+        });
+      }
+
+      // ---------- NEW REPORT BUTTON ----------
+      newReportBtn.addEventListener('click', () => {
+        if (!currentUser) return;
+        // Simple simulation: add a new report for the current user
+        const newId = reports.length + 1;
+        const newReport = {
+          id: newId,
+          title: `New issue #${newId} (pending)`,
+          deptId: 'cs',
+          severity: 'medium',
+          status: 'pending',
+          reportedBy: currentUser.username,
+          date: new Date().toISOString().slice(0, 10),
+        };
+        reports.push(newReport);
+        renderDashboard();
+        showToast('New report submitted (demo)');
+      });
+
+      // ---------- INIT (auto-login for demo if needed? We keep login) ----------
+      // Set default login values
+      usernameInput.value = 'staff01';
+      passwordInput.value = '1234';
+
+      // If already logged in (none), show login.
+      // Expose render for any edge
+      window.renderDashboard = renderDashboard;
+    })();
+  </script>
+</body>
+</html>
